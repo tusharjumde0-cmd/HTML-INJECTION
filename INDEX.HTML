@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML INJECTION - Dark Neon</title>  
+    <style>
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+       
+        body {
+            background-color: #000000; 
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        
+        .card {
+            background: rgba(255, 255, 255, 0.03); 
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px); 
+            border: 1px #ff9f1c; 
+            padding: 40px 30px;
+            border-radius: 20px; 
+            box-shadow: 0 0 25px rgba(225, 159, 28, 0.5); 
+            inset 0 0 15px rgba(255, 159, 28, 0.2);
+            width: 90%;
+            max-width: 380px; 
+            text-align: center;
+        }
+
+        
+        h1 {
+            color: #ff9f1c;
+            font-size: 26px;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            text-shadow: 0 0 15px rgba(255, 159, 28, 0.6); /* Orange Neon Glow effect */
+        }
+
+       
+        h2 {
+            color: white;
+            font-size: 18px;
+            font-weight: 400;
+            margin-bottom: 35px;
+        }
+
+        
+        input {
+            width: 100%;
+            height: 50px;
+            background: rgba(0, 0, 0, 0.6); 
+            border: 1px solidrgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: #ffffff;
+            text-align: center;
+            font-size: 16px;
+            outline: none;
+            margin-bottom: 20px;
+            text-transform: none;
+            text-shadow: 0 0 15px rgba(255, 159, 28, 0.6);
+            transition: all 0.3s ease;
+        }
+
+        input::placeholder {
+            
+            color: white;
+        }
+
+        
+        input:focus {
+       
+            border-color: orange;
+            box-shadow: 0 0 15px rgba(255, 159, 28, 0.5); 
+            background: rgba(0, 229, 255, 0.03);
+        }
+
+        
+        button {
+            width: 100%;
+            height: 50px;
+            background: orange;
+            border: none;
+            color: #000000; 
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.3); 
+            transition: all 0.3s ease;
+        }
+        button:hover, button:active {
+            background: orange;
+            box-shadow: 0 0 15px rgba(255, 159, 28, 0.5); 
+            transform: scale(0.98);
+        }
+    </style>     
+</head>
+<body>
+
+    <div class="card">
+        <h1>HTML INJECTION</h1>
+        <h2 id="WELCOME-msg">WELCOME</h2>
+        
+        <input type="text" id="name" placeholder="user name">
+        
+        <button onclick="sayHi()">sayHi</button>
+    </div>
+
+    <script>
+        function sayHi() {
+            // User ne input box mein jo bhi likha, use ek variable mein store kiya
+            const name = document.getElementById('name').value;
+            
+            // welcome-msg wale h2 ke ANDAR text ya HTML code ko inject karna
+            document.getElementById("WELCOME-msg").innerHTML = "WELCOME " + name;
+        }
+    </script>
+
+</body>
+</html>
